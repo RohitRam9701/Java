@@ -1,0 +1,42 @@
+// ── build.gradle template ────────────────────────────────────────────────────
+
+plugins {
+    id 'java'                  // Java support
+    id 'application'           // Adds 'run' task
+}
+
+// ── Project Info ──────────────────────────────────────────────────────────────
+group   = 'com.example'
+version = '1.0.0'
+
+// ── Java Version ──────────────────────────────────────────────────────────────
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+// ── Main Class ────────────────────────────────────────────────────────────────
+application {
+    mainClass = 'com.example.App'
+}
+
+// ── Repositories ─────────────────────────────────────────────────────────────
+repositories {
+    mavenCentral()
+}
+
+// ── Dependencies ──────────────────────────────────────────────────────────────
+dependencies {
+
+    // JUnit 5 for testing
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+
+    // Add your dependencies below
+    // Example: Jackson JSON
+    // implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+}
+
+// ── Test Configuration ────────────────────────────────────────────────────────
+test {
+    useJUnitPlatform()  // required for JUnit 5
+}

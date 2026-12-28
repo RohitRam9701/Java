@@ -1,0 +1,63 @@
+{
+    // ── Launch Configurations ─────────────────────────────────────────────
+    // Press F5 to launch the active configuration.
+    // Select a configuration from the Run & Debug panel (Ctrl+Shift+D).
+    "version": "0.2.0",
+    "configurations": [
+
+        // ── 1. Run current Java file ───────────────────────────────────────
+        // Use this for single-file programs in java-roadmap/
+        {
+            "type": "java",
+            "name": "Run Current File",
+            "request": "launch",
+            "mainClass": "${file}",
+            "projectName": "${fileBasenameNoExtension}"
+        },
+
+        // ── 2. Run with arguments ─────────────────────────────────────────
+        // Useful when your main() uses String[] args
+        {
+            "type": "java",
+            "name": "Run with Arguments",
+            "request": "launch",
+            "mainClass": "${file}",
+            "args": [],
+            "projectName": "${fileBasenameNoExtension}"
+        },
+
+        // ── 3. Maven Spring Boot ──────────────────────────────────────────
+        // Use this when you have a Spring Boot project in SpringBoot/
+        {
+            "type": "java",
+            "name": "Spring Boot (Maven)",
+            "request": "launch",
+            "mainClass": "com.example.Application",
+            "projectName": "spring-app",
+            "cwd": "${workspaceFolder}/SpringBoot",
+            "env": {
+                "SPRING_PROFILES_ACTIVE": "dev"
+            }
+        },
+
+        // ── 4. Gradle Spring Boot ─────────────────────────────────────────
+        {
+            "type": "java",
+            "name": "Spring Boot (Gradle)",
+            "request": "launch",
+            "mainClass": "com.example.Application",
+            "projectName": "spring-app-gradle",
+            "cwd": "${workspaceFolder}/Gradle"
+        },
+
+        // ── 5. Attach to remote JVM (debugging running server) ────────────
+        {
+            "type": "java",
+            "name": "Attach to Remote JVM",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 5005,
+            "timeout": 30000
+        }
+    ]
+}

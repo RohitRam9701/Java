@@ -1,0 +1,32 @@
+{
+    // ── Open VSX / VSCodium compatible extension recommendations ─────────
+    // Install these via: Extensions panel (Ctrl+Shift+X) → search by ID
+    "recommendations": [
+        // ── Java Core ─────────────────────────────────────────────────────
+        "redhat.java", // Java Language Support (LSP, IntelliSense, refactoring)
+        "vscjava.vscode-java-debug", // Java Debugger (F5 support)
+        "vscjava.vscode-java-test", // JUnit 5 / TestNG test runner
+        "vscjava.vscode-maven", // Maven project support
+        "vscjava.vscode-gradle", // Gradle project support
+        // ── Code Quality ──────────────────────────────────────────────────
+        "usernamehw.errorlens", // Inline error/warning messages
+        "streetsidesoftware.code-spell-checker", // Spell checker
+        // ── Git ───────────────────────────────────────────────────────────
+        "eamodio.gitlens", // Enhanced Git history & blame
+        // ── Editor Enhancements ───────────────────────────────────────────
+        "editorconfig.editorconfig", // Enforce consistent coding style via .editorconfig
+        "pkief.material-icon-theme", // Better file/folder icons
+        "aaron-bond.better-comments", // Color-coded comments (TODO, NOTE, !, ?)
+        // ── Utilities ─────────────────────────────────────────────────────
+        "christian-kohler.path-intellisense", // Autocomplete file paths in code
+        // ── Java Extension Packs ──────────────────────────────────────────
+        "edwinkofler.vscode-hyperupcall-pack-java", // Curated Java extension pack (Open VSX)
+        "vmware.vscode-boot-dev-pack" // Spring Boot dev pack: Boot Dashboard, Spring Initializr, Boot Tools
+    ],
+    // ── Extensions that conflict / are NOT needed ─────────────────────────
+    // DO NOT install these — they are MS Marketplace only or redundant:
+    //   ms-vscode.cpptools         (not on Open VSX)
+    //   ms-dotnettools.csharp      (not on Open VSX)
+    //   formulahendry.code-runner  (redundant — use javac/java or Maven/Gradle directly)
+    "unwantedRecommendations": []
+}

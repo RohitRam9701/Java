@@ -1,0 +1,56 @@
+{
+    // ── Editor ────────────────────────────────────────────────────────────
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.rulers": [100],
+    "editor.wordWrap": "off",
+    "editor.minimap.enabled": true,
+    "editor.suggestSelection": "first",
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs": "active",
+
+    // ── Files ─────────────────────────────────────────────────────────────
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000,
+    "files.encoding": "utf8",
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.exclude": {
+        "**/bin/**": true,
+        "**/out/**": true,
+        "**/.classpath": true,
+        "**/.project": true,
+        "**/.settings": true,
+        "**/*.class": false
+    },
+
+    // ── Terminal — Integrated ─────────────────────────────────────────────
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "terminal.integrated.enablePersistentSessions": true,
+    "terminal.integrated.tabs.enabled": true,
+    "terminal.integrated.cwd": "${workspaceFolder}",
+    "terminal.integrated.fontSize": 14,
+
+    // ── Terminal — External (Windows Terminal) ────────────────────────────
+    // Update the path if Windows Terminal is installed in a different location
+    "terminal.external.windowsExec": "wt.exe",
+    "terminal.explorerKind": "both",
+
+    // ── Java ─────────────────────────────────────────────────────────────
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.format.settings.profile": "GoogleStyle",
+    "java.saveActions.organizeImports": true,
+    "java.inlayHints.parameterNames.enabled": "literals",
+    "java.sources.organizeImports.staticImportsFirst": false,
+
+    // ── Search exclusions ─────────────────────────────────────────────────
+    "search.exclude": {
+        "**/bin": true,
+        "**/out": true,
+        "**/target": true,
+        "**/.gradle": true,
+        "**/node_modules": true
+    }
+}

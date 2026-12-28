@@ -1,0 +1,182 @@
+{
+    // ── VS Code Tasks ─────────────────────────────────────────────────────
+    // Run via: Terminal → Run Task  (or Ctrl+Shift+P → "Run Task")
+    "version": "2.0.0",
+    "tasks": [
+
+        // ══════════════════════════════════════════════════════════════════
+        // PLAIN JAVA (no build tool)
+        // ══════════════════════════════════════════════════════════════════
+
+        // ── Compile current file ──────────────────────────────────────────
+        {
+            "label": "Java: Compile File",
+            "type": "shell",
+            "command": "javac",
+            "args": ["-d", "bin", "${file}"],
+            "group": "build",
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": "$javac"
+        },
+
+        // ── Run compiled class ────────────────────────────────────────────
+        {
+            "label": "Java: Run File",
+            "type": "shell",
+            "command": "java",
+            "args": ["-cp", ".", "${fileBasenameNoExtension}"],
+            "group": "test",
+            "dependsOn": "Java: Compile File",
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "shared",
+                "focus": true
+            },
+            "problemMatcher": []
+        },
+
+        // ── Compile & Run (single step) ───────────────────────────────────
+        {
+            "label": "Java: Compile & Run",
+            "type": "shell",
+            "command": "javac ${fileBasename} ; if ($?) { java ${fileBasenameNoExtension} }",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "options": {
+                "cwd": "${fileDirname}",
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": ["-Command"]
+                }
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "shared",
+                "focus": true
+            },
+            "problemMatcher": "$javac"
+        },
+
+        // ── Open external terminal here ───────────────────────────────────
+        {
+            "label": "Java: Open in Windows Terminal",
+            "type": "shell",
+            "command": "wt.exe",
+            "args": ["-d", "${fileDirname}"],
+            "presentation": {
+                "reveal": "never",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+
+        // ══════════════════════════════════════════════════════════════════
+        // MAVEN
+        // ══════════════════════════════════════════════════════════════════
+
+        {
+            "label": "Maven: Clean Install",
+            "type": "shell",
+            "command": "mvn clean install",
+            "group": "build",
+            "options": { "cwd": "${workspaceFolder}/Maven" },
+            "presentation": { "reveal": "always", "panel": "new" },
+            "problemMatcher": "$javac"
+        },
+        {
+            "label": "Maven: Run",
+            "type": "shell",
+            "command": "mvn exec:java",
+            "group": "test",
+            "options": { "cwd": "${workspaceFolder}/Maven" },
+            "presentation": { "reveal": "always", "panel": "new", "focus": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "Maven: Test",
+            "type": "shell",
+            "command": "mvn test",
+            "group": "test",
+            "options": { "cwd": "${workspaceFolder}/Maven" },
+            "presentation": { "reveal": "always", "panel": "new" },
+            "problemMatcher": "$javac"
+        },
+
+        // ══════════════════════════════════════════════════════════════════
+        // GRADLE
+        // ══════════════════════════════════════════════════════════════════
+
+        {
+            "label": "Gradle: Build",
+            "type": "shell",
+            "command": "./gradlew build",
+            "group": "build",
+            "options": { "cwd": "${workspaceFolder}/Gradle" },
+            "presentation": { "reveal": "always", "panel": "new" },
+            "problemMatcher": "$javac"
+        },
+        {
+            "label": "Gradle: Run",
+            "type": "shell",
+            "command": "./gradlew run",
+            "group": "test",
+            "options": { "cwd": "${workspaceFolder}/Gradle" },
+            "presentation": { "reveal": "always", "panel": "new", "focus": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "Gradle: Test",
+            "type": "shell",
+            "command": "./gradlew test",
+            "group": "test",
+            "options": { "cwd": "${workspaceFolder}/Gradle" },
+            "presentation": { "reveal": "always", "panel": "new" },
+            "problemMatcher": "$javac"
+        },
+
+        // ══════════════════════════════════════════════════════════════════
+        // SPRING BOOT
+        // ══════════════════════════════════════════════════════════════════
+
+        {
+            "label": "Spring Boot: Run (Maven)",
+            "type": "shell",
+            "command": "mvn spring-boot:run",
+            "group": "test",
+            "options": { "cwd": "${workspaceFolder}/SpringBoot" },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new",
+                "focus": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Spring Boot: Run (Gradle)",
+            "type": "shell",
+            "command": "./gradlew bootRun",
+            "group": "test",
+            "options": { "cwd": "${workspaceFolder}/SpringBoot" },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new",
+                "focus": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}
